@@ -1,0 +1,27 @@
+{
+  "id": "/patricia.html",
+  "name": "Mi Agenda · Patricia",
+  "short_name": "Agenda Patricia",
+  "lang": "es",
+  "start_url": "/patricia.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f2ee",
+  "theme_color": "#f4f2ee",
+  "description": "Agenda personal de Patricia, turnos y actividades familiares.",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/patricia-icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/patricia-icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
