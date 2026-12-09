@@ -1,1 +1,18 @@
-{"name":"Mi Agenda · Marfil","short_name":"Mi Agenda","lang":"es","start_url":"/","scope":"/","display":"standalone","background_color":"#f7f4ec","theme_color":"#f7f4ec","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+  "name": "Mi Agenda · Marfil",
+  "short_name": "Mi Agenda",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#edf0e7",
+  "theme_color": "#e9eee2",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
