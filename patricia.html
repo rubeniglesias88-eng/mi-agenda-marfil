@@ -93,10 +93,11 @@ function parseBandMessage(raw,base){
   const dates=[];let covered=[];
   function add(m,day,mo,year){if(covered.some(([a,b])=>m.index<b&&m.index+m[0].length>a))return;covered.push([m.index,m.index+m[0].length]);dates.push({...nextDate(day,mo,year),index:m.index,end:m.index+m[0].length})}
   for(const m of s.matchAll(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/g))add(m,m[3],m[2],m[1]);
-  for(const m of s.matchAll(/\b(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{4}|\d{2}))?\b/g))if(Number(m[2])<=12)add(m,m[1],m[2],m[3]);
+  for(const m of s.matchAll(/\b(\d{1,2})[\/-](\d{1,2})(?:[\/-](\d{4}|\d{2}))?\b/g))if(Number(m[2])<=12)add(m,m[1],m[2],m[3]);for(const m of s.matchAll(/\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b/g))add(m,m[1],m[2],m[3]);
   const named=new RegExp("\\b(\\d{1,2}(?:\\s*(?:,|y|e)\\s*\\d{1,2})*)\\s+(?:de\\s+)?("+monthNames+")(?:\\s+(?:de\\s+)?(\\d{4}))?\\b","g");
   for(const m of s.matchAll(named)){if(covered.some(([a,b])=>m.index<b&&m.index+m[0].length>a))continue;covered.push([m.index,m.index+m[0].length]);for(const day of m[1].match(/\d+/g))dates.push({...nextDate(day,monthOf(m[2]),m[3]),index:m.index,end:m.index+m[0].length});contextMonth=monthOf(m[2]);contextYear=m[3]||null}
   if(!dates.length&&contextMonth){const m=s.match(/^\s*(?:(?:lunes|martes|miercoles|jueves|viernes|sabado|domingo)\s*,?\s*)?(?:dia\s+)?(\d{1,2}(?:\s*(?:,|y|e)\s*\d{1,2})*)\b(?!\s*[:.]\d)/);if(m&&!/^\s*\d{1,2}\s*h\b/.test(s)){for(const day of m[1].match(/\d+/g))dates.push({...nextDate(day,contextMonth,contextYear),index:m.index,end:m.index+m[0].length})}}
+  if(!dates.length){const weekdays=["domingo","lunes","martes","miercoles","jueves","viernes","sabado"];for(const m of s.matchAll(/\b(domingo|lunes|martes|miercoles|jueves|viernes|sabado)\s+(?:dia\s+)?(\d{1,2})\b(?!\s*[:.]\d)/g)){const wd=weekdays.indexOf(m[1]),day=Number(m[2]);let d=new Date(base+"T12:00:00Z");for(let j=0;j<=62;j++){if(d.getUTCDate()===day&&d.getUTCDay()===wd){dates.push({date:d.toISOString().slice(0,10),inferred:true,index:m.index,end:m.index+m[0].length,monthInferred:true});break}d.setUTCDate(d.getUTCDate()+1)}}}
   if(!dates.length){if(/^(?:lugar|local|sede|ubicacion|uniforme|ropa|citacion|convocatoria)\s*[:\-]/.test(s)){contextNote=original;if(rows.length)rows[rows.length-1].notes+="\n"+original}continue}
   dates.sort((a,b)=>a.index-b.index);
   for(let i=0;i<dates.length;i++){
@@ -106,7 +107,7 @@ function parseBandMessage(raw,base){
    let end=times.length>1&&times[1]>times[0]&&/(?:hasta|[-–—]|\ba\b)/.test(timeText)?times[1]:"";
    let type=kind(chunk)||kind(before)||k||contextKind||"Ensayo";
    let other=/\b(?:solo|unicamente|exclusivamente)\s+(?:los?\s+|las?\s+)?(?:trombones?|tubas?|bombardinos?|percusion|cornetas?|tambores?)\b/.test(s)&&!/\btrompetas?\b/.test(s);
-   let warning=[d.inferred?"Año deducido: revísalo.":"",!times.length?"Hora sin identificar.":"",!k&&!contextKind?"Tipo sugerido: compruébalo.":"",other?"Parece dirigido a otra sección.":""].filter(Boolean).join(" ");
+   let warning=[d.monthInferred?"Mes y año deducidos: revísalos.":d.inferred?"Año deducido: revísalo.":"",!times.length?"Hora sin identificar.":"",!k&&!contextKind?"Tipo sugerido: compruébalo.":"",other?"Parece dirigido a otra sección.":""].filter(Boolean).join(" ");
    rows.push({date:d.date,start:times[0]||"",end,title:type+" · Cristo Yacente",notes:[original,contextNote&&contextNote!==original?contextNote:""].filter(Boolean).join("\n").slice(0,2000),warning,checked:!other&&!!d.date});
   }
  }
