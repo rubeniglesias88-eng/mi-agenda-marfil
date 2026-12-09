@@ -6,8 +6,8 @@
   "start_url": "/patricia.html",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f4f2ee",
-  "theme_color": "#f4f2ee",
+  "background_color": "#fbf2ee",
+  "theme_color": "#f9eeeb",
   "description": "Agenda personal de Patricia, turnos y actividades familiares.",
   "prefer_related_applications": false,
   "icons": [
